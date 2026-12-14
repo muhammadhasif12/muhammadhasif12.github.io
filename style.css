@@ -1,22 +1,360 @@
-* { box-sizing: border-box; }
-body {
+/* =========================================
+   Strata-Inspired Split Portfolio
+   Solid #6191BD Sidebar + Editorial Serif
+   ========================================= */
+
+* {
+  box-sizing: border-box;
   margin: 0;
-  color: #1f2937;
-  background: #f5f7fa;
-  font-family: Arial, sans-serif;
+  padding: 0;
+}
+
+body {
+  font-family: 'DM Serif Display', Georgia, serif;
+  color: #666666;
+  background-color: #ffffff;
+  line-height: 1.75;
+  font-size: 16px;
+}
+
+a {
+  color: #6191BD;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: #3b6994;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* =========================================
+   LEFT FIXED SIDEBAR (Solid #6191BD)
+   ========================================= */
+#header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 33%;
+  height: 100vh;
+  background-color: #6191BD; /* Solid color, no blur */
+  color: rgba(255, 255, 255, 0.88);
+  padding: 4.5rem 3.5rem 2.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: right;
+}
+
+#header .inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+#header .avatar {
+  width: 105px;
+  height: 105px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+  border: 3px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+#header .avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#header h1 {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 400;
   line-height: 1.6;
+  color: rgba(255, 255, 255, 0.88);
 }
-header, main, footer {
-  width: min(960px, 92%);
-  margin: auto;
+
+#header h1 strong {
+  color: #ffffff;
+  font-size: 1.45rem;
+  font-weight: 400;
 }
-header { padding: 48px 0 24px; }
-nav { display: flex; flex-wrap: wrap; gap: 16px; }
+
+.side-nav {
+  margin-top: 1.5rem;
+}
+
+.side-nav a {
+  color: #d8ecff;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+}
+
+.side-nav a:hover,
+.side-nav a.active {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Bottom Icons (GitHub + LinkedIn) & Copyright */
+.sidebar-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.icons {
+  list-style: none;
+  display: flex;
+  gap: 1.15rem;
+  margin-bottom: 0.85rem;
+}
+
+.icons a {
+  color: rgba(255, 255, 255, 0.82);
+  display: inline-flex;
+  align-items: center;
+}
+
+.icons a:hover {
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.copyright {
+  font-size: 0.76rem;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+/* =========================================
+   RIGHT SCROLLABLE MAIN CONTENT
+   ========================================= */
+#main {
+  margin-left: 33%;
+  width: 67%;
+  padding: 2.25rem 4.5rem 5rem;
+  max-width: 1080px;
+}
+
+/* Top-Right Corner Space for UTM Logo */
+.top-bar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 1.75rem;
+}
+
+.utm-logo-space {
+  background: #ffffff;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+.utm-logo-space img {
+  height: 46px;
+  width: auto; /* Preserves original UTM logo proportions */
+}
+
+/* Sections */
 section {
-  margin: 20px 0;
-  padding: 24px;
-  background: white;
-  border-radius: 12px;
+  padding-bottom: 3rem;
+  margin-bottom: 3rem;
+  border-bottom: 2px solid #efefef;
 }
-img { max-width: 100%; height: auto; }
-a { color: #8a1538; }
+
+section:last-of-type {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+/* Chunky Display Headings ("Hello!" & "Recent Projects") */
+.display-title {
+  font-family: 'Climate Crisis', sans-serif;
+  font-weight: 400;
+  color: #707070;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+}
+
+header.major .display-title {
+  font-size: 1.85rem;
+  margin-bottom: 1.25rem;
+}
+
+.section-heading {
+  font-size: 1.4rem;
+  margin-bottom: 1.75rem;
+}
+
+#one p {
+  font-size: 1.02rem;
+  color: #6b6b6b;
+  max-width: 68ch;
+}
+
+/* =========================================
+   2-COLUMN PROJECT CARDS (Homepage)
+   ========================================= */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2.25rem;
+}
+
+.work-item {
+  display: block;
+}
+
+.work-item .thumb {
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+  background-color: #f3f5f8;
+  border: 1px solid #e6ebf1;
+  aspect-ratio: 16 / 10;
+}
+
+.work-item .thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.25s ease;
+}
+
+.work-item:hover .thumb img {
+  transform: scale(1.03);
+}
+
+.work-item h3 {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: #555555;
+  margin-bottom: 0.4rem;
+  line-height: 1.4;
+}
+
+.work-item:hover h3 {
+  color: #6191BD;
+}
+
+.card-desc {
+  font-size: 0.9rem;
+  color: #6191BD; /* Matches her muted teal/blue caption text */
+  line-height: 1.55;
+}
+
+/* =========================================
+   PROJECT DETAIL SUB-PAGE (2nd Screenshot)
+   ========================================= */
+.detail-title {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 2.1rem;
+  font-weight: 400;
+  color: #555555;
+  line-height: 1.25;
+  margin-bottom: 0.65rem;
+}
+
+.detail-subtitle {
+  font-size: 0.98rem;
+  color: #6191BD;
+  margin-bottom: 1.75rem;
+}
+
+.detail-image {
+  margin-bottom: 2rem;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #e6ebf1;
+  max-width: 680px;
+}
+
+.detail-section {
+  margin-bottom: 2.25rem;
+}
+
+.italic-heading {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.45rem;
+  color: #555555;
+  margin-bottom: 0.85rem;
+}
+
+.meta-list {
+  list-style: none;
+  font-size: 0.98rem;
+  color: #666666;
+}
+
+.meta-list li {
+  margin-bottom: 0.45rem;
+}
+
+.link-list {
+  padding-left: 1.25rem;
+  font-size: 0.98rem;
+}
+
+.link-list li {
+  margin-bottom: 0.4rem;
+}
+
+.link-list a {
+  color: #6191BD;
+  font-weight: 400;
+}
+
+.link-list a:hover {
+  text-decoration: underline;
+}
+
+.detail-section p {
+  font-size: 1rem;
+  color: #666666;
+  max-width: 68ch;
+  line-height: 1.8;
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+   ========================================= */
+@media (max-width: 960px) {
+  #header {
+    position: relative;
+    width: 100%;
+    height: auto;
+    padding: 3rem 2rem 2.25rem;
+    text-align: center;
+  }
+
+  #header .inner,
+  .sidebar-footer {
+    align-items: center;
+  }
+
+  #main {
+    margin-left: 0;
+    width: 100%;
+    padding: 2rem 1.75rem 3.5rem;
+  }
+
+  .top-bar {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+}
