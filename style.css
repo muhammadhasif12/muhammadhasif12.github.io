@@ -221,15 +221,20 @@ header.major .display-title {
   aspect-ratio: 16 / 10;
 }
 
+.work-item .thumb {
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+  background-color: #f3f5f8;
+  border: 1px solid #e6ebf1;
+  aspect-ratio: 4 / 3;
+}
+
 .work-item .thumb img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   transition: transform 0.25s ease;
-}
-
-.work-item:hover .thumb img {
-  transform: scale(1.03);
 }
 
 .work-item h3 {
